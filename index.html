@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkyWays Travel</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f2f7ff;
+color:#333;
+}
+header{
+background:#005f99;
+padding:10px;
+position:sticky;
+top:0;
+}
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+nav ul{
+list-style:none;
+display:flex;
+gap:15px;
+}
+nav a,nav button{
+color:white;
+text-decoration:none;
+background:none;
+border:none;
+cursor:pointer;
+}
+.logo{
+width:120px;
+}
+.hero{
+padding:60px;
+text-align:center;
+background:#0099cc;
+color:white;
+}
+section{
+padding:40px 20px;
+}
+.features{
+display:flex;
+justify-content:space-around;
+gap:20px;
+}
+button{
+padding:10px 15px;
+background:#ff9800;
+border:none;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+background:#e68900;
+}
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+.slideshow{
+max-width:600px;
+margin:30px auto;
+}
+.slide{
+width:100%;
+display:none;
+border-radius:10px;
+}
+footer{
+background:#005f99;
+color:white;
+text-align:center;
+padding:10px;
+}
+.dark{
+background:#121212;
+color:white;
+}
+.dark header,
+.dark footer{
+background:black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<img src="images/logo.png" class="logo">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#packages">Packages</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><button id="modeBtn">Dark Mode</button></li>
+</ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1>Explore the World with SkyWays</h1>
+<p>Your journey starts here</p>
+<button onclick="showAlert()">Book Now</button>
+</section>
+
+<section class="slideshow">
+<img class="slide" src="images/slide1.jpg">
+<img class="slide" src="images/slide2.jpg">
+<img class="slide" src="images/slide3.jpg">
+</section>
+
+<section id="about">
+<h2>About SkyWays Travel</h2>
+<p>
+SkyWays Travel is a professional travel agency providing affordable,
+well-planned travel experiences for individuals, families, and businesses.
+</p>
+<h3>Our Mission</h3>
+<p>To make travel simple, enjoyable, and accessible for everyone.</p>
+</section>
+
+<section id="packages" class="product-grid">
+<article class="card">
+<img src="images/beach.jpg">
+<h3>Beach Holiday</h3>
+<p>Luxury seaside vacation</p>
+<p>$1,200</p>
+<button>Book Now</button>
+</article>
+
+<article class="card">
+<img src="images/city.jpg">
+<h3>City Tour</h3>
+<p>Explore famous cities</p>
+<p>$900</p>
+<button>Book Now</button>
+</article>
+
+<article class="card">
+<img src="images/safari.jpg">
+<h3>Safari Adventure</h3>
+<p>Wildlife and nature tour</p>
+<p>$1,500</p>
+<button>Book Now</button>
+</article>
+</section>
+
+<section id="gallery" class="product-grid">
+<img src="images/beach.jpg">
+<img src="images/city.jpg">
+<img src="images/safari.jpg">
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+
+<form onsubmit="return validateForm()">
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Email</label>
+<input type="email" id="email">
+
+<label>Message</label>
+<textarea id="message"></textarea>
+
+<button type="submit">Send</button>
+</form>
+
+<p>Email: info@skywaystravel.com</p>
+<p>Phone: +44 987 654 321</p>
+</section>
+
+<footer>
+<p>&copy; 2026 SkyWays Travel</p>
+</footer>
+
+<script>
+function showAlert(){
+alert("Welcome to SkyWays Travel!");
+}
+
+function validateForm(){
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let message=document.getElementById("message").value;
+if(name===""||email===""||message===""){
+alert("Please fill in all fields.");
+return false;
+}
+alert("Thank you! We will contact you soon.");
+return true;
+}
+
+const modeBtn=document.getElementById("modeBtn");
+modeBtn.addEventListener("click",()=>{
+document.body.classList.toggle("dark");
+modeBtn.textContent=document.body.classList.contains("dark")?"Light Mode":"Dark Mode";
+});
+
+let slideIndex=0;
+const slides=document.querySelectorAll(".slide");
+
+function showSlides(){
+slides.forEach(slide=>slide.style.display="none");
+slideIndex++;
+if(slideIndex>slides.length){slideIndex=1;}
+slides[slideIndex-1].style.display="block";
+setTimeout(showSlides,3000);
+}
+showSlides();
+</script>
+
+</body>
+</html>
